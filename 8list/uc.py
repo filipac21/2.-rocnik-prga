@@ -61,10 +61,8 @@ for epocha in range(epochy):
                 cil = 0
             chyba = cil - y
             for i in range(64):
-                # DOPLŇ 2 (jeden řádek): posuň váhu w[k][i] o lr krát chyba krát x[i]
-                pass  # ← smaž pass a napiš sem řádek DOPLŇ 2
-            # DOPLŇ 3 (jeden řádek): posuň b[k] o lr krát chyba
-            pass  # ← smaž pass a napiš sem řádek DOPLŇ 3
+                w[k][i] = w[k][i] + lr * chyba * x[i]
+            b[k] = b[k] + lr * chyba
         if nejlepsi == cislo:
             spravne = spravne + 1
     print(f"epocha {epocha + 1:3}:  správně {spravne:3} z {len(data)}   ({100 * spravne / len(data):.0f} %)")

@@ -40,8 +40,7 @@ nejvetsi_y = -1                       # a jak moc říká „ano“
 for k in range(6):
     z = b[k]
     for i in range(64):
-        # DOPLŇ 1 (jeden řádek): k z přičti součin váhy a vstupu, w[k][i] * x[i]
-        pass  # ← smaž pass a napiš sem řádek DOPLŇ 1
+        z = z + w[k][i] * x[i]
     y = 1 / (1 + math.exp(-z))        # sigmoid: z → číslo mezi 0 a 1
     print(f"neuron pro {k + 1}:  z = {z:7.2f}   y = {y:.3f}   " + "#" * round(20 * y))
     if y > nejvetsi_y:                # vede ten, kdo říká „ano“ nejvíc
